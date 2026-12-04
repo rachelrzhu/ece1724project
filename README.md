@@ -66,7 +66,7 @@ Setup starts PostgreSQL on port 55432, applies the committed Prisma migrations, 
 | Workflow | What to do | Expected result |
 | --- | --- | --- |
 | Sign-in and publishing | In separate browser profiles, sign in as `rachel@savor.local` and `grace@savor.local`. Both local demo accounts use `SavorKitchen2026!`. As Rachel, create a private four-serving recipe with 400 g of flour and a cover. Give Grace the detail URL, then publish the recipe and reload it as Grace. | Grace can open the recipe and see its cover after publication. While it is private, only Rachel can open it. |
-| Scaling | As Grace, set the target to two servings. Reset, switch to ingredient mode, and enter 200 g of flour. | Both adjustments show 200 g of flour for two servings. Reset restores four servings and 400 g. |
+| Scaling |Set the target to two servings. Reset, switch to ingredient mode, and enter 200 g of flour. | Both adjustments show 200 g of flour for two servings. Reset restores four servings and 400 g. |
 | Bookmarks and access | Bookmark Rachel’s public recipe as Grace and open **Saved**. As Rachel, make the recipe private again. Refresh Grace’s saved list and reopen the original URL. | Grace can find the bookmark while the recipe is public and loses access after Rachel makes it private. |
 
 To verify the API and browser workflows automatically, run these commands in a second terminal from the project folder while the seeded app is running:
