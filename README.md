@@ -36,18 +36,16 @@ We wanted cooks to be able to adapt a saved recipe to the servings or ingredient
 | Database and accounts | Prisma 7 with PostgreSQL, hosted on Neon for deployments. Better Auth stores accounts and sessions in PostgreSQL. The server checks the cook’s identity and recipe visibility before serving private content. |
 | Images | Sharp validates uploads. Vercel Blob stores private images in hosted environments. The local demo stores images on disk. |
 
-For ECE1724, the recipe editor demonstrates relational create, read, update, and delete operations, and cover uploads demonstrate cloud file handling. Authentication and the shared state behind ingredient scaling are the two advanced features. [Architecture](docs/architecture.md) · [Course requirement mapping](docs/requirements.md#course-alignment-and-evidence)
+For ECE1724, the recipe editor demonstrates relational create, read, update, and delete operations. Cover uploads link private cloud files to recipe records. The demo shows four advanced features. [Architecture](docs/architecture.md) · [Course requirement mapping](docs/requirements.md#course-alignment-and-evidence)
 
 ### Advanced features
 
 - **Authentication and authorization (Better Auth).** Cooks can register and sign in with an email address and password. When Google sign-in is configured, users can also sign in with their Google account. The server checks the session before allowing edits. Publishing a recipe gives readers access to its cover photo, and making it private restricts both the recipe and its cover to the owner.
+- **Image processing (Sharp).** Before storing a cover photo, the server checks its byte signature, reads its dimensions and format, and decodes its pixels. This catches a damaged JPEG even when its header is readable. Uploads are limited to 3 MiB and 16 million pixels. [Image validation](lib/storage/image.ts)
 - **Shared scaling state (Redux Toolkit).** Changing the flour available from 400 g to 200 g in the four-serving example updates the serving estimate to two and halves every measured ingredient. The controls, preview, and warnings all read from the same state. **Undo** restores the previous settings, and **Reset** returns to the original quantities.
+- **Third-party API integration (Chrome Translator API).** When a cook switches to French, the app can ask desktop Chrome to translate the author's recipe directions on the device. Chrome downloads the language pack if needed. **Show original** restores the directions exactly as written. [Translation implementation](lib/i18n/on-device.ts)
 
 The scaling workspace derives each preview from the saved ingredient amounts, keeping the calculation independent of earlier rounding. An ingredient such as “salt to taste” keeps its note. [Scaling design](docs/recipe-scaling.md)
-
-### Image processing
-
-Before storing a cover photo, the server checks its byte signature, reads its dimensions and format, and decodes the pixels to catch corrupt images. Uploads are limited to 3 MiB and 16 million pixels. This lets the server reject a text file renamed to `.png` and detect a damaged image with a valid header.
 
 ## Development guide
 
@@ -130,7 +128,7 @@ Reviewing the reaction controls also helped us distinguish a count refreshed on 
 
 ## Video Demo
 
-<!-- Add the URL of the team's 2–5 minute narrated walkthrough here. -->
+[Watch the narrated From My Kitchen demo on YouTube (4:43)](https://youtu.be/k_W6BPULm-U)
 
 ## License
 
