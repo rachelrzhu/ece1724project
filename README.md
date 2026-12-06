@@ -163,13 +163,9 @@ With development database and Blob credentials configured, run `npm run storage:
 | npm can't find `package.json` | Open a terminal in the extracted project folder. |
 | Server already running | Use the URL in the existing terminal, or stop that server with **Ctrl+C** before running setup. If a crash left a stale lock, confirm the server has stopped before removing `.next` and restarting. |
 | The page won't open | Check the **Local** URL in the terminal. Next.js can choose a different port if 3000 is busy. |
-| Package or font download fails | Check your connection or proxy, then rerun the command. |
-
-
+| Package or font download fails | Check your connection or proxy, then rerun the command. 
 ## Deployment
 The [production application](https://ece1724project.vercel.app) is configured on Vercel from the `main` branch. The [deployment guide](docs/deployment.md) documents preview environments, database configuration, private Blob storage, and Google sign-in callbacks.
 
 ## AI Assistance & Verification
-Our team developed the application architecture and designed the website. We used AI primarily to draft code that implemented those decisions. AI also helped review specific technical questions and draft documentation. One limitation surfaced during the image-permissions review. An owner-only download rule would prevent readers from seeing a public recipe’s cover, so the team made cover access follow the recipe’s visibility.
-
-The recorded integration run passed 17 storage and database checks, including two-user permissions and a private Blob upload and read. The browser test exercises the cover rule directly: it checks that a second account can view a published cover and loses access when the author makes the recipe private. [Recorded results](docs/crud-review.md) · [Browser test](scripts/check-product.mjs) · [AI interaction record](ai-session.md)
+Our team designed the website and its architecture. We used AI primarily to turn those decisions into draft code and to help write documentation. During an AI-assisted review, we found a gap in the proposed rule for recipe photos. Restricting each cover to its uploader would prevent other cooks from seeing the photo on a published recipe. We changed the rule so anyone can see a public recipe’s cover and only the author can see a private recipe’s cover. Testing this rule requires a second account because the author can see the cover in both cases. Our browser test checks whether a reader can open the cover after publication and loses access when the author makes the recipe private again. A separate integration run passed all 17 database and storage checks, including two-user permissions and a private image upload and read. [Browser test](scripts/check-product.mjs) · [Integration results](docs/crud-review.md) · [AI interaction examples](ai-session.md)
