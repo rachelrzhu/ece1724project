@@ -83,7 +83,7 @@ Open the app at **http://127.0.0.1:3100**. Choose **Find recipes** and open a re
 | Workflow | What to do | Expected result |
 | --- | --- | --- |
 | Sign-in and publishing | In separate browser profiles, sign in as `rachel@savor.local` and `grace@savor.local`. Both local demo accounts use `SavorKitchen2026!`. As Rachel, create a private four-serving recipe with 400 g of flour and a cover. Give Grace the detail URL, then publish the recipe and reload it as Grace. | Grace can open the recipe and see its cover after publication. While it is private, only Rachel can open it. |
-| Scaling | As Grace, set the target to two servings. Reset, switch to ingredient mode, and enter 200 g of flour. | Both adjustments show 200 g of flour for two servings. Reset restores four servings and 400 g. |
+| Scaling | Set the target to two servings. Reset, switch to ingredient mode, and enter 200 g of flour. | Both adjustments show 200 g of flour for two servings. Reset restores four servings and 400 g. |
 | Bookmarks and access | Bookmark Rachel’s public recipe as Grace and open **Saved**. As Rachel, make the recipe private again. Refresh Grace’s saved list and reopen the original URL. | Grace can find the bookmark while the recipe is public and loses access after Rachel makes it private. |
 
 To stop, press **Ctrl+C** in the app terminal, then run `npm run poc:stop-db`. Recipes and images persist in `.local-poc/`. To resume, run `npm run poc:setup` followed by `npm run poc:dev`.
@@ -124,11 +124,9 @@ The separate development-only backend tester supports manual recipe and image re
 
 ## AI assistance, verification, and lessons learned
 
-Our team developed the application architecture and designed the website. We used AI to draft implementation code, compare storage and database options, review technical questions, and draft documentation. During that review, the team caught a flaw in the proposed image permissions. An owner-only rule would hide a published recipe’s cover from its readers. The image route now checks who can see the associated recipe. [Project proposal](docs/proposal.md#42-exploration-and-evaluation)
+Our team designed the website and its architecture. We used AI primarily to turn those decisions into draft code and to help write documentation. During an AI-assisted review, we found a gap in the proposed rule for recipe photos. Restricting each cover to its uploader would prevent other cooks from seeing the photo on a published recipe. We changed the rule so anyone can see a public recipe’s cover and only the author can see a private recipe’s cover. Testing this rule requires a second account because the author can see the cover in both cases. Our browser test checks whether a reader can open the cover after publication and loses access when the author makes the recipe private again. A separate integration run passed all 17 database and storage checks, including two-user permissions and a private image upload and read. [Browser test](scripts/check-product.mjs) · [Integration results](docs/crud-review.md) · [AI interaction examples](ai-session.md)
 
-The owner can see the cover in both visibility settings, so checking with the owner alone would miss this bug. The browser test uses a second account to bookmark a public recipe, then checks that the reader loses access to the bookmark listing, recipe, and cover when the author makes it private. [Browser check](scripts/check-product.mjs) · [Recorded integration tests](docs/crud-review.md)
-
-The recorded integration run passed 17 storage and database checks, including a private Blob upload and read. Reviewing the reaction controls also helped us distinguish a count refreshed on request from one delivered to an idle browser. [Storage results](docs/storage-test-results.json) · [AI interaction record](ai-session.md)
+Reviewing the reaction controls also helped us distinguish a count refreshed on request from one delivered to an idle browser. [Project proposal](docs/proposal.md#42-exploration-and-evaluation) · [Storage results](docs/storage-test-results.json)
 
 ## Video Demo
 
