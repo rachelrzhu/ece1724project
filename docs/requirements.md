@@ -60,17 +60,17 @@ Personalization must describe detected conflicts and data limitations. Do not la
 
 ## Course alignment and evidence
 
-The [course handout](https://www.eecg.utoronto.ca/~cying/courses/ece1724-web/project/handout/) lists authentication and coordinated application state as advanced-feature categories. The demo needs to show each feature working. Google sign-in belongs to authentication. Basic uploads meet the file-handling requirement.
+The [course handout](https://www.eecg.utoronto.ca/~cying/courses/ece1724-web/project/handout/) requires at least two advanced features. The [narrated demo](../README.md#video-demo) shows four. The [architecture](architecture.md) describes how the screens, services, and data model fit together.
 
-The [architecture](architecture.md) describes how the product screens, recipe services, and data model fit together.
-
-| Area | Implementation and local evidence | Evidence still needed for the demo |
+| Area | Implementation | Where to verify it |
 | --- | --- | --- |
-| Frontend and server | Responsive recipe and account screens use Server Component reads, Server Actions, and authentication and image routes. Local browser checks cover desktop and mobile layouts. | Run the recipe workflow on the deployed app. |
-| Relational persistence | Prisma migrations cover users, authentication, recipes, ingredients, steps, bookmarks, and file metadata. The November 8 review checked CRUD and rollback in a disposable PostgreSQL schema. | Check the target database’s migration history and run the deployed workflow. |
-| Cloud files | The November 8 review tested private Blob upload, read, and deletion. Local browser checks cover image upload and visibility changes with the local media adapter. | Verify a cover upload and access from a second browser account on preprod. |
-| Advanced feature 1 — authentication | Better Auth handles email/password accounts and database sessions. Tests cover Google callbacks, and local checks exercise two-account permissions and sign-out. | Verify Google consent and session restoration on the preprod origin. |
-| Advanced feature 2 — scaling state | The recipe-scoped Redux workspace shares serving and ingredient settings, warnings, undo, and reset. Unit tests cover calculations and state transitions. | Demonstrate both modes and their shared history with the deployed demo recipes. |
+| Frontend and server | Responsive React screens use Next.js App Router, Server Components for reads, and Server Actions for writes. | The demo opens on the deployed site and finishes in a Pixel 9 portrait viewport. |
+| Relational persistence | Prisma stores users, recipes, ordered ingredients and steps, bookmarks, and file metadata in PostgreSQL. | The demo creates a recipe, reads it back, edits its visibility, and deletes an independent copy. See the [CRUD and rollback checks](crud-review.md). |
+| Cloud files | The app associates a private Vercel Blob object with its owner and recipe. | The demo shows the saved cover. The [storage check results](storage-test-results.json) record the upload, read, and cleanup. |
+| 1. Authentication and authorization | Better Auth manages accounts and sessions. The server enforces recipe and cover visibility. | Maya signs up and refreshes. Leo opens the same recipe before and after Maya makes it public. |
+| 2. Image processing | The server checks the file signature, then uses Sharp to read dimensions and decode the pixels before storage. | Maya submits a damaged JPEG with a readable header, sees the rejection, and saves the complete image. |
+| 3. Shared scaling state | Redux Toolkit coordinates target servings, available ingredients, quantities, warnings, undo, and reset. | Six servings require 600 g of flour. Switching to 200 g of available flour gives two servings and a warning about the fractional egg. |
+| 4. Third-party API integration | The app calls desktop Chrome’s Translator API to translate a cook’s directions on the device. | The demo switches Maya’s method to French, then restores the English wording she entered. |
 
 ## Sequenced backlog
 
